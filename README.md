@@ -53,6 +53,7 @@ Os diagramas originais fazem parte da entrega final da disciplina e continuam no
 - Vídeo de demonstração do sistema: https://youtu.be/yRCxRRN1wSk
 - Galeria de Projetos: https://galeria.ep.pucpr.br/projetos/ (para encontrar o projeto, selecione **6º período** e a disciplina **Pesquisa Aplicada**)
 - Código do sistema: https://github.com/LeoLGuedes/AI_Readiness
+- Quadro de gestão do projeto (Trello): https://trello.com/b/FpwRsAhN/pesquisa-aplicada
 
 ## Equipe
 
