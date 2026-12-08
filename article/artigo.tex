@@ -1,0 +1,488 @@
+%% 
+%% Copyright 2019-2024 Elsevier Ltd
+%% 
+%% This file is part of the 'CAS Bundle'.
+%% --------------------------------------
+%% 
+%% It may be distributed under the conditions of the LaTeX Project Public
+%% License, either version 1.3c of this license or (at your option) any
+%% later version.  The latest version of this license is in
+%%    http://www.latex-project.org/lppl.txt
+%% and version 1.3c or later is part of all distributions of LaTeX
+%% version 1999/12/01 or later.
+%% 
+%% The list of all files belonging to the 'CAS Bundle' is
+%% given in the file `manifest.txt'.
+%% 
+%% Template article for cas-dc documentclass for 
+%% double column output.
+
+\documentclass[a4paper,fleqn]{cas-dc}
+
+%\usepackage[numbers]{natbib}
+%\usepackage[authoryear]{natbib}
+\usepackage[authoryear,longnamesfirst]{natbib}
+\usepackage{xcolor}
+\usepackage{placeins} % \FloatBarrier: figuras não passam do fim da seção 6
+
+%%%Author macros
+\def\tsc#1{\csdef{#1}{\textsc{\lowercase{#1}}\xspace}}
+\tsc{WGM}
+\tsc{QE}
+%%%
+
+\begin{document}
+\let\WriteBookmarks\relax
+\def\floatpagepagefraction{1}
+\def\textpagefraction{.001}
+% páginas só de figuras podem ficar pouco cheias (evita figuras empurradas para o fim)
+\renewcommand{\floatpagefraction}{.2}
+\renewcommand{\dblfloatpagefraction}{.8}
+\renewcommand{\dbltopfraction}{.9}
+\renewcommand{\textfraction}{.07}
+
+% Short title
+\shorttitle{Prontidão IA}    
+
+% Short author
+\shortauthors{Bento et al.}  
+
+% Main title of the paper
+\title [mode = title]{Prontidão IA: um artefato para o monitoramento contínuo da prontidão de equipes para o uso de IA generativa}  
+
+% Autores (e-mails institucionais)
+\author[1]{Ana Julia Caetano Bento}\ead{caetano.bento@pucpr.edu.br}
+\author[1]{Cecília Lucchesi Mardegan}\ead{mardegan.cecilia@pucpr.edu.br}
+\author[1]{Deborah Santos Lizardo}\ead{deborah.lizardo@pucpr.edu.br}
+\author[1]{João Cesar de Padua Timoteo}\ead{timoteo.joao@pucpr.edu.br}
+\author[1]{Leonardo Lino Guedes}\ead{leonardo.lino@pucpr.edu.br}
+
+% Afiliação
+\affiliation[1]{organization={Pontifícia Universidade Católica do Paraná},
+            addressline={Curso de Ciência da Computação}, 
+            city={Curitiba},
+            state={Paraná},
+            country={Brasil}}
+
+% Here goes the abstract
+\begin{abstract}
+A adoção de Inteligência Artificial (IA) nas organizações depende de fatores humanos, mas a prontidão das equipes costuma ser avaliada de forma pontual. Este trabalho, conduzido segundo a Design Science Research Methodology, apresenta o \textit{Prontidão IA}, um sistema web que acompanha, em ciclos semanais, a prontidão de times para o uso de IA generativa. O artefato combina o desempenho em atividades de letramento e a percepção coletada em um \textit{check-in} semanal, calcula indicadores por time, aplica regras de alerta e recomenda intervenções à gestão, que vê apenas dados agregados, com ao menos cinco respostas. Foi demonstrado em um cenário simulado, com três times e seis ciclos, e avaliado internamente por testes automatizados, medição de desempenho e análise do fluxo de uso. Os resultados mostram que o sistema implementa as regras especificadas, mas não permitem concluir sobre usabilidade com usuários reais nem sobre a redução da resistência à IA.
+\end{abstract}
+
+% Research highlights
+\begin{highlights}
+\item Cruza desempenho em atividades e percepção em \textit{check-ins} semanais.
+\item Gestão vê só dados agregados por time, com mínimo de cinco respostas.
+\item Avaliação interna com dados simulados e limitações declaradas.
+\end{highlights}
+
+% Keywords
+% Each keyword is seperated by \sep
+\begin{keywords}
+Prontidão para IA \sep Design Science Research \sep Monitoramento contínuo \sep Adoção de IA \sep Pessoas e cultura
+\end{keywords}
+
+\maketitle
+
+% Main text
+
+
+\section{Introdução}\label{sec:intro}
+
+As organizações têm incorporado ferramentas de Inteligência Artificial (IA) em ritmo acelerado, mas o êxito dessa adoção depende menos da tecnologia em si e mais do comportamento das pessoas: como reagem, aprendem e se adaptam às ferramentas. Estudos recentes apontam que saber usar a ferramenta não basta. \citet{testa2026} mostram que o letramento em IA só se converte em capacidade de uso quando mediado pela prontidão e pela autoconfiança do indivíduo. \citet{ferrara2026} indicam que a resistência dos funcionários decorre sobretudo da insegurança quanto à estabilidade no emprego e reduz o engajamento com as ferramentas, mesmo quando a implementação técnica é bem-sucedida. \citet{urbani2024} acrescentam fatores como normas subjetivas, compatibilidade com sistemas legados, condições facilitadoras e confiança aos modelos tradicionais de aceitação de tecnologia.
+
+Apesar disso, a prontidão para IA ainda é, em geral, avaliada de forma estática. Os três estudos citados convergem para uma lacuna: \citet{testa2026} reconhecem como limitação o desenho transversal e recomendam estudos longitudinais; \citet{ferrara2026} sugerem estudos de caso longitudinais com dados trimestrais; e a ferramenta de \textit{checklist} de \citet{urbani2024} é aplicada uma única vez, antes da implementação. Faltam, portanto, instrumentos práticos que acompanhem a prontidão das equipes ao longo do tempo e indiquem onde cada time trava.
+
+Este artigo apresenta o \textit{Prontidão IA}, um artefato de monitoramento contínuo da prontidão de equipes para o uso de IA generativa, desenvolvido segundo a Design Science Research Methodology (DSRM). O artefato combina desempenho em atividades de letramento e percepção coletada em \textit{check-ins} semanais, e recomenda intervenções à gestão. A contribuição é o projeto, a demonstração e a avaliação interna do artefato; o trabalho não estabelece, com usuários reais, que ele reduz a resistência à IA.
+
+O restante do artigo está organizado assim: a Seção~\ref{sec:problema} apresenta o problema e os objetivos; a Seção~\ref{sec:fundamentacao}, a fundamentação teórica; a Seção~\ref{sec:metodologia}, a metodologia; a Seção~\ref{sec:projeto}, o projeto do artefato; a Seção~\ref{sec:implementacao}, a implementação e a demonstração; a Seção~\ref{sec:avaliacao}, a avaliação; a Seção~\ref{sec:discussao}, a discussão; e a Seção~\ref{sec:conclusao}, as considerações finais.
+
+\section{Problema de pesquisa e objetivos}\label{sec:problema}
+
+O problema tratado é a avaliação pontual e estática da prontidão dos funcionários para o uso de IA, que impede acompanhar a evolução das equipes e identificar, no dia a dia, onde elas encontram dificuldades. A questão de pesquisa é: \textit{como acompanhar, de forma periódica e sistemática, a prontidão de equipes para a adoção de IA generativa, combinando desempenho técnico e percepção dos colaboradores para identificar dificuldades e subsidiar intervenções formativas, preservando a privacidade das respostas individuais?}
+
+O \textbf{objetivo geral} foi desenvolver e avaliar internamente um artefato de monitoramento periódico da prontidão de equipes para o uso de IA generativa, capaz de coletar dados de desempenho e percepção, gerar indicadores comparáveis entre ciclos e recomendar intervenções formativas a partir das dificuldades identificadas.
+
+Os \textbf{objetivos específicos} definidos na etapa de projeto foram: (a)~mapear as dimensões de prontidão individual (conhecimento técnico, autoconfiança e adaptabilidade); (b)~coletar de forma contínua os \textit{feedbacks} e dificuldades dos colaboradores, em intervalos regulares; (c)~gerar indicadores de resistência e engajamento capazes de refletir variações entre períodos; e (d)~recomendar intervenções formativas personalizadas a partir dos dados coletados. Cada objetivo foi formulado de modo a permitir verificação posterior, e a Seção~\ref{sec:avaliacao} retoma essa verificação.
+
+Cabe registrar que a formulação inicial da solução previa indicadores atualizados ``em tempo real. Na versão desenvolvida, os indicadores são calculados no fechamento de cada ciclo semanal: o objetivo (c) foi atendido quanto à geração de indicadores comparáveis entre ciclos, mas a atualização em tempo real não foi implementada, o que é discutido na Seção~\ref{sec:avaliacao}.
+
+\section{Fundamentação teórica e trabalhos relacionados}\label{sec:fundamentacao}
+
+\subsection{Prontidão para IA e fatores humanos}
+
+A noção de prontidão para tecnologia como combinação de atitudes que impulsionam e inibem a adoção remonta ao \textit{Technology Readiness Index} \citep{parasuraman2015}. No contexto da IA, \citet{testa2026} tratam a prontidão como mecanismo que liga o letramento em IA a resultados práticos e destacam o papel da autoeficácia, isto é, a crença do indivíduo na própria capacidade de executar a tarefa \citep{bandura1977,compeau1995}. Os autores concluem que a prontidão não deve ser tratada como traço fixo, mas como algo que se desenvolve e é sensível ao contexto de aprendizagem, o que motiva medi-la ao longo do tempo.
+
+\subsection{Resistência e barreiras à adoção}
+
+A resistência dos funcionários aparece na literatura principalmente como medo de perder o emprego, falta de confiança nas ferramentas, dificuldade de integração com sistemas legados e falta de comunicação entre liderança e operação \citep{ferrara2026,urbani2024}. A ansiedade em relação à IA, em particular a dimensão de substituição de emprego, foi operacionalizada por \citet{wang2022}. Os fatores de adoção do modelo UTAUT, como condições facilitadoras e influência social \citep{venkatesh2003}, e a confiança em automação \citep{lee2004} fundamentam as dificuldades que o artefato oferece no \textit{check-in} (Seção~\ref{sec:projeto}).
+
+\subsection{Letramento em IA}
+
+As atividades do artefato seguem competências de letramento em IA descritas por \citet{long2020}, como usar e aplicar, avaliar criticamente e considerar aspectos éticos. A medida de desempenho equivale ao nível de aprendizagem do modelo de avaliação de treinamentos de \citet{kirkpatrick2006}.
+
+\subsection{Trabalhos relacionados e lacuna}
+
+Os trabalhos identificados sobre prontidão para IA \citep{testa2026,ferrara2026,urbani2024} oferecem modelos explicativos, simulações ou instrumentos de diagnóstico, mas todos com medição única ou desenho transversal. O \textit{Prontidão IA} difere deles ao medir de forma repetida, em ciclos, e ao cruzar a percepção com o desempenho observado, o que permite detectar situações como a de uma equipe que sabe usar a IA, mas não se sente pronta para adotá-la.
+
+
+\section{Metodologia}
+\label{sec:metodologia}
+
+O estudo seguiu a \textit{Design Science Research Methodology} (DSRM) \citep{peffers2007}, cujo produto é um artefato, no sentido de \citet{hevner2004}; neste caso, uma instanciação (um sistema em funcionamento). A Tabela~\ref{tbl:dsrm} relaciona as atividades da DSRM com o que foi efetivamente realizado ao longo do semestre. Nem todas as atividades tiveram o mesmo grau de conclusão: a demonstração usou dados simulados e a avaliação foi interna.
+
+\begin{table}[width=\linewidth,cols=3,pos=!htbp]
+\caption{Atividades da DSRM e o que foi realizado.}
+\label{tbl:dsrm}
+\small
+\begin{tabular}{@{}p{.27\linewidth}p{.41\linewidth}p{.14\linewidth}@{}}
+\toprule
+Atividade DSRM & Realizado & Seção \\
+\midrule
+1. Problema e motivação & Levantamento bibliográfico; definição do problema e das justificativas & \ref{sec:intro}, \ref{sec:problema} \\
+2. Objetivos da solução & Objetivo geral, objetivos específicos, descrição e requisitos & \ref{sec:problema} \\
+3. Projeto e desenvolvimento & Requisitos, BPMN, casos de uso, regras e implementação & \ref{sec:projeto}, \ref{sec:implementacao} \\
+4. Demonstração & Caso de uso UC01 em cenário simulado & \ref{sec:implementacao} \\
+5. Avaliação & Testes automatizados, desempenho e fluxo interno & \ref{sec:avaliacao} \\
+6. Comunicação & Este artigo & --- \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+O trabalho em grupo foi apoiado por ferramentas colaborativas. As tarefas de cada atividade foram planejadas e acompanhadas em um quadro no Trello, com listas por etapa de entrega, cartões com responsáveis e prazos, e etiquetas por tipo de tarefa (documentação, \textit{backend}, \textit{frontend}, requisitos, diagramas e revisão). O protótipo das telas foi elaborado no Figma, o código do sistema foi versionado com Git, e este artigo foi escrito de forma colaborativa no Overleaf.
+
+A metodologia adotada baseia-se na construção progressiva e na modelagem estruturada de um artefato focado no monitoramento da prontidão para adoção de Inteligência Artificial (\textit{AI Readiness}). Iniciou-se com os requisitos funcionais e não funcionais mapeados para definir as capacidades centrais do sistema, garantindo que o ambiente atendesse às necessidades formativas e métricas propostas. A Tabela~\ref{tbl:requisitos} detalha os requisitos estabelecidos para o projeto.
+
+\begin{table*}[pos=!t]
+\caption{Requisitos funcionais (RF) e não funcionais (RNF) do projeto, com a prioridade definida.}
+\label{tbl:requisitos}
+\begin{tabular}{@{}l p{0.68\textwidth} l@{}}
+\toprule
+ID & Requisito & Prioridade \\
+\midrule
+RF01 & Disponibilizar periodicamente ao colaborador um formulário para avaliar seu nível de proficiência no uso da ferramenta de IA corporativa. & Alta \\
+RF02 & Disponibilizar tarefas de acordo com o nível de proficiência identificado em cada \textit{check-in}, para promover a evolução do colaborador. & Alta \\
+RF03 & Coletar, no \textit{check-in}, as dificuldades técnicas específicas relatadas pelo colaborador. & Alta \\
+RF04 / RF09 & Coletar, no \textit{check-in}, a percepção do colaborador sobre a utilidade da ferramenta de IA para suas atividades profissionais. & Alta \\
+RF05 & Permitir que o gestor configure a frequência dos \textit{check-ins} (por exemplo, semanal ou quinzenal). & Alta \\
+RF06 & Registrar o histórico de respostas de cada colaborador ao longo do tempo, permitindo comparação entre ciclos. & Alta \\
+RF07 & Gerar automaticamente indicadores de prontidão a partir das respostas coletadas. & Alta \\
+RF08 & Gerar automaticamente indicadores de resistência e engajamento a partir das respostas coletadas. & Alta \\
+RF10 & Apresentar, em um painel do gestor, a evolução dos colaboradores no uso da ferramenta de IA. & Alta \\
+RF11 & Permitir visualizar os indicadores segmentados por equipe ou setor. & Média \\
+RF12 & Recomendar automaticamente uma ação formativa com base na dificuldade mais recorrente identificada. & Alta \\
+RF13 & Vincular cada dificuldade relatada a uma recomendação de ação específica, e não genérica. & Alta \\
+RF14 & Apresentar, no painel do gestor, as recomendações geradas pelo sistema junto com os indicadores. & Alta \\
+RF15 & Permitir que o gestor marque uma recomendação como realizada. & Média \\
+RF16 & Manter um perfil individual por colaborador, consolidando suas estatísticas e seu histórico de evolução. & Alta \\
+RF17 & Apresentar, no painel do gestor, taxas de erro por área ou atividade. & Média \\
+RF18 & Acompanhar indicadores de produtividade (tempo de entrega e qualidade) conforme a periodicidade definida. & Baixa \\
+RF19 & Autenticar usuários por e-mail ou usuário e senha antes de conceder acesso. & Alta \\
+RF20 & Aplicar controle de acesso por papel: o gestor vê dados agregados e de gestão; o colaborador vê apenas os próprios dados. & Alta \\
+\midrule
+RNF01 & Manter as respostas dos colaboradores com acesso restrito, para evitar receio de retaliação e preservar a honestidade das respostas. & Alta \\
+RNF03 & Ser utilizável sem exigir infraestrutura técnica complexa, de modo a servir a organizações de diferentes portes. & Baixa \\
+RNF05 & Ter interface do \textit{check-in} e do painel responsiva (desktop e celular). & Média \\
+RNF06 & Adotar boas práticas de proteção de dados pessoais, em conformidade com a LGPD. & Alta \\
+RNF08 & Seguir um padrão visual consistente entre todas as telas. & Média \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+
+
+Para a compreensão da dinâmica operacional, elaborou-se a modelagem do processo de negócio (\textit{Business Process Model and Notation}, BPMN). O fluxo mapeia o trajeto sistêmico desde o acesso inicial do colaborador, passando pelas etapas de coleta de \textit{feedback}, avaliação de prontidão e atualização de indicadores, culminando na geração de recomendação de intervenções e na análise dos resultados. Essa representação visual permitiu padronizar a execução de cada cenário dentro do ciclo de acompanhamento. A Figura~\ref{fig:bpmn} sintetiza o processo de negócio projetado. 
+
+
+
+\begin{figure*}[!t]
+	\centering
+	\includegraphics[width=\textwidth,height=.42\textheight,keepaspectratio]{figs/Fluxo de processo BPMN.jpeg}
+	\caption{Fluxograma do processo de negócio (BPMN).}
+	\label{fig:bpmn}
+\end{figure*}
+
+\begin{figure*}[!t]
+	\centering
+	\includegraphics[width=.9\textwidth,height=.42\textheight,keepaspectratio]{figs/diagrama_casos_de_uso_ai_readiness-1.png}
+	\caption{Diagrama de casos de uso do sistema.}
+	\label{fig:casos_uso}
+\end{figure*}
+
+Em seguida, as interações diretas com o ambiente foram delimitadas por meio do diagrama de caso de uso. Foram mapeados os escopos de atuação do Administrador/Gestor, do Colaborador e do próprio Sistema, permitindo a segregação de funções. O diagrama ilustra ações primárias, desde a configuração de ciclos de medição e análise do catálogo de intervenções pelo Gestor, até a realização de ações formativas e o acompanhamento de trilhas de aprendizagem pelo Colaborador. A Figura~\ref{fig:casos_uso} apresenta a estrutura completa dos casos de uso.
+
+
+\section{Projeto e desenvolvimento do artefato}\label{sec:projeto}
+
+O artefato é um sistema web que acompanha, ciclo a ciclo, a prontidão de equipes. Os requisitos, o processo de negócio e os casos de uso estão na Seção~\ref{sec:metodologia} (Tabela~\ref{tbl:requisitos} e Figuras~\ref{fig:bpmn} e~\ref{fig:casos_uso}). Esta seção descreve as decisões de projeto que complementam esses modelos.
+
+\subsection{Duas fontes de dado}
+
+O artefato combina \textit{desempenho} e \textit{percepção}, pois um único instrumento não captura as duas dimensões. O desempenho vem de atividades de letramento em IA, com acerto, erro e tempo por área (formulação de pedidos, verificação das respostas da IA, uso seguro de dados e aplicação em tarefas do setor). A percepção vem de um \textit{check-in} semanal de três perguntas: confiança no uso do assistente de IA (escala de 1 a 5), concordância com a frase ``a IA pode substituir parte do meu trabalho'' (escala de 1 a 5) e dificuldades da semana, escolhidas em um catálogo de cinco itens. Cada pergunta se apoia em um construto da literatura, como autoeficácia \citep{bandura1977,compeau1995} e ansiedade de substituição \citep{wang2022}, e cada construto é medido por um único item, escolha deliberada para que o \textit{check-in} leve menos de um minuto \citep{wanous1997}.
+
+\subsection{Indicadores}
+
+Ao fim de cada ciclo, o sistema calcula e grava, por time, quatro indicadores em escala de 0 a 100, além do tempo médio por atividade, lido junto com o indicador técnico (Tabela~\ref{tbl:indicadores}).
+
+\begin{table}[width=\linewidth,cols=2,pos=!htbp]
+\caption{Indicadores calculados por time no fechamento do ciclo.}
+\label{tbl:indicadores}
+\small
+\begin{tabular}{@{}p{.22\linewidth}p{.68\linewidth}@{}}
+\toprule
+Indicador & Cálculo \\
+\midrule
+Técnico & \% de respostas corretas nas tentativas finalizadas \\
+Confiança & média de $(c-1)/4 \times 100$ sobre as respostas à pergunta de confiança \\
+Resistência & média de $(r-1)/4 \times 100$ sobre as respostas à pergunta de receio de substituição \\
+Engajamento & pendências concluídas / pendências esperadas $\times 100$ \\
+Produtividade & tempo médio, em minutos, por atividade finalizada \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+A transformação $(x-1)/4\times 100$ leva a escala de 1 a 5 para 0 a 100, mesma unidade dos demais indicadores \citep{cohen1999}. O engajamento é uma medida de comportamento observado, e não de percepção.
+
+\subsection{Regras de alerta e recomendações}
+
+Duas regras detectam desvios de confiança \citep{lee2004}. A regra A (``Sabe usar, mas não se sente pronto'') indica subconfiança: dispara quando o indicador técnico sobe em dois intervalos seguidos e a confiança cai pelo menos cinco pontos nos mesmos dois intervalos. A regra B (``Confiança alta sem senso crítico'') indica sobreconfiança e viés de automação \citep{parasuraman2010}: dispara quando a confiança é de pelo menos 75 e o acerto na área de verificação é inferior a 50\% no ciclo atual e no anterior. Um alerta nasce com prioridade alta se o engajamento cair dez pontos ou mais entre ciclos. Os limiares ficam em arquivo de configuração, pois são parâmetros de projeto, e não verdades.
+
+Cada alerta gera recomendações vinculadas às dificuldades mais relatadas pelo time, conforme a Tabela~\ref{tbl:recomendacoes}. O sistema \textit{recomenda} e a gestão \textit{decide}: pode aceitar, ajustar o texto ou adiar. As intervenções humanas (comunicação da liderança, oficinas) são apenas registradas com uma data prevista; o sistema não as executa.
+
+\begin{table}[width=\linewidth,cols=2,pos=!htbp]
+\caption{Dificuldades do \textit{check-in} e intervenções recomendadas.}
+\label{tbl:recomendacoes}
+\small
+\begin{tabular}{@{}p{.44\linewidth}p{.46\linewidth}@{}}
+\toprule
+Dificuldade (fator) & Intervenção \\
+\midrule
+Receio de substituição (deslocamento) & Comunicação da liderança sobre a IA como apoio ao trabalho \\
+Não sei quando posso confiar na resposta (confiança) & Trilha de verificação de respostas, com feedback comentado \\
+Falta de tempo ou suporte (condições facilitadoras) & Horário reservado e ponto focal de suporte \\
+O assistente não se encaixa nas tarefas (compatibilidade) & Oficina de casos de uso do setor \\
+Time ou liderança não usa (normas subjetivas) & Liderança passa a usar e compartilhar exemplos \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Privacidade}
+
+Para evitar receio de retaliação e preservar a honestidade das respostas, a gestão nunca vê o \textit{check-in} de uma pessoa específica. A percepção só aparece agregada por time, e apenas quando o time tem pelo menos cinco \textit{check-ins} no ciclo, um limiar mínimo de divulgação agregado, inspirado na preocupação com anonimato de \citet{sweeney2002}, mas sem constituir garantia formal de \textit{k}-anonimato. Com menos de cinco respostas, confiança e resistência ficam nulas, as dificuldades não são exibidas e as regras A e B não são avaliadas. O colaborador vê apenas o próprio histórico. Essa decisão diverge parcialmente da formulação inicial, que previa visão individual e agregada para a gestão, e priorizou a privacidade.
+
+\subsection{Gestão de contas e hierarquia departamental}
+
+O desenvolvimento incorporou duas melhorias posteriores à modelagem inicial. Na primeira, o sistema passou a oferecer CRUD de contas de colaboradores: cadastro público de novas contas pela rota \texttt{/cadastro}; consulta dos dados do próprio perfil pela rota \texttt{/perfil}; atualização de nome, e-mail, senha e departamento sob condições; e exclusão lógica, que desativa a conta, encerra seu acesso e preserva os vínculos necessários ao histórico. O cadastro público fixa o papel \texttt{COLABORADOR}; não é possível criar gestores ou líderes por esse formulário. Senhas são armazenadas com BCrypt, e formulários com escrita são protegidos por validações e CSRF. Por segurança e consistência histórica, a edição do cadastro é restrita a contas autocadastradas; após participação em atividades ou \textit{check-ins}, a troca de departamento é recusada.
+
+A segunda melhoria acrescentou três níveis de autorização: \texttt{GESTOR} (gerente de RH), com visão agregada dos três departamentos; \texttt{LIDER}, com acesso gerencial limitado ao próprio departamento; e \texttt{COLABORADOR}, com acesso aos próprios dados e atividades. Líderes podem cadastrar colaboradores apenas em seu departamento, enquanto a gerência de RH pode fazê-lo nos três. A tela \texttt{/gestao/equipe} fornece informações agregadas e controles de criação, sem expor os \textit{check-ins} individuais. A verificação da permissão é feita no servidor e impede o acesso por alteração de identificadores na URL, inclusive para alertas e recomendações. Líderes não entram no denominador dos indicadores dos times. A evolução do esquema de dados utilizou migrações Flyway V3 (cadastro e perfil) e V4 (hierarquia de departamentos).
+
+\begin{table}[width=\linewidth,cols=3,pos=!htbp]
+\caption{Papéis e escopo de acesso da versão final do artefato.}
+\label{tbl:papeis}
+\small
+\begin{tabular}{@{}p{.24\linewidth}p{.36\linewidth}p{.3\linewidth}@{}}
+\toprule
+Papel & Consulta & Cadastro pela gestão \\
+\midrule
+Gerente de RH & Três departamentos, dados agregados & Qualquer departamento \\
+Líder & Apenas seu departamento, dados agregados & Apenas o próprio departamento \\
+Colaborador & Apenas seus próprios dados & Não cadastra pela gestão \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Arquitetura}
+
+O sistema é um monólito web em Java 21 com Spring Boot 3.3.5, Thymeleaf para a interface, PostgreSQL 16 com migrações Flyway, e Spring Security com controle de acesso por papel e departamento (colaborador, líder e gerente de RH) e senhas com BCrypt. Cada regra de negócio é uma classe própria, sem dependência de banco, com teste unitário. O fechamento do ciclo é um serviço transacional, o único que grava indicadores e alertas, em seis etapas: fechar o ciclo, conferir a amostra de cada time, calcular e gravar os indicadores, avaliar o encerramento dos alertas existentes e aplicar as regras A e B, gerar as recomendações dos alertas novos e abrir o ciclo seguinte copiando o escopo de atividades vigente.
+
+\section{Implementação e demonstração}\label{sec:implementacao}
+
+\subsection{Cenário de demonstração}
+
+Uma seguradora fictícia de médio porte (``Seguradora Aurora'') liberou um assistente de IA generativa para seus funcionários, e a área de pessoas acompanha a adoção por seis ciclos semanais, com três times de oito colaboradores, além dos líderes departamentais e da gerente de RH, que não são contados como membros dos times. Cada time representa um achado da literatura: o Atendimento ``sabe usar, mas o receio de substituição trava a prontidão''; o Financeiro começa com baixa confiança e melhora com a prática; e o Marketing tem confiança alta sem senso crítico na verificação das respostas da IA. Os dados são simulados por um gerador determinístico, separado do domínio, e os indicadores nunca são inseridos diretamente: sempre passam pelo serviço de fechamento de ciclo.
+
+\subsection{Caso de uso UC01}
+
+A demonstração percorre o caso de uso UC01, ``Detectar e tratar queda de prontidão em um time'', em que a gestora é o ator principal e o colaborador é o ator secundário. O fluxo é: (1)~os colaboradores do Atendimento respondem ao \textit{check-in} e às atividades do ciclo; (2)~o sistema recalcula os indicadores; (3)~identifica a divergência (técnico em alta, confiança e engajamento em queda); (4)~a gestora abre o painel e vê o alerta, a evolução e as dificuldades mais relatadas; (5)~o sistema apresenta a recomendação vinculada à dificuldade; (6)~a gestora aceita e ajusta o escopo de atividades; e (7)~nos ciclos seguintes o painel registra a evolução do time.
+
+\begin{figure*}[!t]
+	\centering
+	\includegraphics[width=.8\textwidth,height=.33\textheight,keepaspectratio]{figs/evid_checkin.png}
+	\caption{Formulário de \textit{check-in} semanal do colaborador.}
+	\label{fig:checkin}
+\end{figure*}
+
+\begin{figure*}[!t]
+	\centering
+	\includegraphics[width=.8\textwidth,height=.33\textheight,keepaspectratio]{figs/evid_visao_geral.png}
+	\caption{Visão geral dos times no ciclo 4, com o alerta ``Sabe usar, mas não se sente pronto'' no Atendimento.}
+	\label{fig:visaogeral}
+\end{figure*}
+
+
+No ciclo~4, o Atendimento apresentou técnico 72, confiança 46, resistência 64 e engajamento 79. O alerta A foi gerado com prioridade alta, com a justificativa ``técnico subiu de 61 para 67 e 72; confiança caiu de 59 para 53 e 46'' e queda de 13 pontos no engajamento. Sete dos oito integrantes responderam ao \textit{check-in}, acima do mínimo de cinco. Cinco das sete respostas marcaram ``receio de substituição'' e três marcaram ``não sei quando posso confiar na resposta'', o que gerou duas recomendações: comunicação da liderança sobre a IA como apoio e trilha de verificação de respostas. As Figuras~\ref{fig:checkin}, \ref{fig:visaogeral}, \ref{fig:recomendacao} e~\ref{fig:evolucao} mostram as telas correspondentes.
+
+
+
+
+\begin{figure*}[!t]
+	\centering
+	\includegraphics[width=\textwidth,height=.5\textheight,keepaspectratio]{figs/evid_recomendacao.png}
+	\caption{Recomendações geradas para o alerta do Atendimento no ciclo 4.}
+	\label{fig:recomendacao}
+\end{figure*}
+
+\begin{figure*}[!t]
+	\centering
+	\includegraphics[width=\textwidth,height=.6\textheight,keepaspectratio]{figs/evid_atendimento_c1a6_recorte.png}
+	\caption{Detalhe do Atendimento nos ciclos 1 a 6, com a marcação da intervenção e o alerta resolvido.}
+	\label{fig:evolucao}
+\end{figure*}
+
+\begin{figure*}[!t]
+	\centering
+	\includegraphics[width=\textwidth,height=.62\textheight,keepaspectratio]{figs/evid_atendimento_c1a6_parte2.png}
+	\caption{Continuação do detalhe do Atendimento: erro por área, dificuldades relatadas, produtividade e comparação antes e depois da intervenção.}
+	\label{fig:evolucao2}
+\end{figure*}
+
+
+\subsection{Evolução após a intervenção}
+
+Com a gestora aceitando a recomendação e agendando a comunicação da liderança, os ciclos 5 e 6 foram gerados. A Tabela~\ref{tbl:evolucao} mostra a evolução do Atendimento; o alerta passou a ``em acompanhamento'' após o ciclo~5 e a ``resolvido'' no fechamento do ciclo~6 (Figura~\ref{fig:evolucao}).
+
+\begin{table}[width=\linewidth,cols=4,pos=!htbp]
+\caption{Atendimento: ciclo 4 (antes) e ciclos 5 e 6 (cenário simulado).}
+\label{tbl:evolucao}
+\begin{tabular*}{\tblwidth}{@{} LLLL@{} }
+\toprule
+Indicador & Ciclo 4 & Ciclo 5 & Ciclo 6 \\
+\midrule
+Técnico & 72 & 73 & 75 \\
+Confiança & 46 & 50 & 56 \\
+Resistência & 64 & 59 & 53 \\
+Engajamento & 79 & 83 & 92 \\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+
+\textbf{Esta demonstração não é uma avaliação formal.} Os dados são simulados e a melhora dos ciclos 5 e 6 é programada na tabela de metas do cenário: acontece mesmo que a gestão adie a recomendação. A demonstração mostra que o sistema detecta, recomenda, registra e acompanha; ela não prova que a intervenção causou a melhora. O roteiro original de demonstração foi gravado em vídeo, disponível em \url{https://www.youtube.com/watch?v=FO6FlZi-K_s}; uma gravação posterior, apresentada pelo grupo com os incrementos de cadastro e hierarquia, está em \url{https://youtu.be/yRCxRRN1wSk}. O código-fonte da versão com cadastro e hierarquia está disponível em \url{https://github.com/LeoLGuedes/AI_Readiness}.
+
+
+\section{Avaliação e resultados}\label{sec:avaliacao}
+
+\subsection{Estratégia}
+
+O plano inicial previa um piloto em uma equipe real, com coleta de indicadores em pelo menos dois ciclos e \textit{feedback} qualitativo. Na execução, o sistema rodou em ambiente fechado, acessível apenas aos cinco autores, sem usuários externos. A avaliação foi, por isso, adaptada para três frentes: verificação funcional e das regras de negócio por testes automatizados, com ênfase em privacidade e segurança; medição de tempo de resposta; e avaliação interna do fluxo do caso de uso. Os critérios da avaliação inicial foram registrados antes da coleta (Tabela~\ref{tbl:criterios}); os testes de cadastro, limite de amostra e hierarquia foram adicionados em rodadas posteriores de desenvolvimento.
+
+\begin{table}[width=\linewidth,cols=3,pos=!htbp]
+\caption{Eixos de avaliação e critérios de sucesso.}
+\label{tbl:criterios}
+\small
+\begin{tabular}{@{}p{.26\linewidth}p{.34\linewidth}p{.26\linewidth}@{}}
+\toprule
+Eixo & Método & Critério de sucesso \\
+\midrule
+Funcionalidade & Testes automatizados & 100\% aprovados \\
+Privacidade & Testes de privacidade e de rotas & Nenhuma falha \\
+Segurança & Testes de controle de acesso e CSRF & Todos aprovados \\
+Reprodutibilidade & Teste de reprodutibilidade e \textit{hash} SHA-256 & Mesmos indicadores em execuções repetidas \\
+Desempenho & 3 rodadas de 30 requisições & Meta de 1 s \\
+Fluxo de uso (interno) & Cronometragem pelos integrantes & \textit{Check-in} abaixo de 1 min, sem erro \\
+Aderência aos objetivos & Matriz de rastreabilidade & Objetivos (a) a (d) com evidência \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Resultados}
+
+\textbf{Testes automatizados.} Na versão final de referência foram executados 120 testes automatizados do projeto, com JUnit 5, Spring Boot Test e Testcontainers com PostgreSQL. Todos foram aprovados, sem falhas ou testes ignorados. Eles cobrem indicadores, regras A e B, encerramento de alertas, fechamento de ciclos, \textit{check-ins}, atividades, telas, controle de acesso, CSRF e invariantes do cenário. Dos 120, 13 casos foram adicionados para verificar o limite de amostra (dez testes de regra e três com integração à gestão), seis para o CRUD de colaboradores e 12 para a hierarquia de departamentos. As 120 verificações foram aprovadas na execução registrada, sem falhas ou testes ignorados; isso não é equivalente a ausência de defeitos fora da cobertura testada.
+
+\textbf{Privacidade e segurança.} Nos cenários automatizados, gestores não receberam respostas individuais de \textit{check-in}, e colaboradores só puderam consultar seu próprio histórico. Os testes verificaram o limiar exato da amostra: com quatro respostas, confiança, resistência e dificuldades não ficam disponíveis à gestão; com cinco, a consulta agregada pode ser liberada. A nova hierarquia foi testada com 12 casos, inclusive restrições de acesso do líder ao departamento de terceiros e tentativas de cadastro fora de seu escopo. Também foram testados controle de acesso, CSRF, validação das entradas e preservação do registro histórico após exclusão lógica de conta. Os testes aprovados não demonstram conformidade integral à LGPD nem anonimato garantido em todas as combinações de dados.
+
+\begin{table}[width=\linewidth,cols=4,pos=!htbp]
+\caption{Tempo de resposta da rota de login (90 requisições).}
+\label{tbl:desempenho}
+\begin{tabular*}{\tblwidth}{@{} LLLL@{} }
+\toprule
+Média (ms) & p50 (ms) & p95 (ms) & Máx (ms) \\
+\midrule
+21,03 & 19,12 & 37,74 & 45,96 \\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+\textbf{Reprodutibilidade.} Restaurar o cenário duas vezes resultou nos mesmos nove conjuntos de indicadores, conforme teste de simulação determinística. Os arquivos CSV da medição anterior de desempenho tiveram \textit{hash} SHA-256 registrado em manifesto de evidências.
+
+\textbf{Fluxo de uso interno.} O relato de avaliação produzido pelo grupo registra que cinco integrantes realizaram o \textit{check-in}, com tempos informados de 43 a 52 segundos, e que uma integrante encontrou dificuldade para localizar a troca de ciclos. Entretanto, a planilha de coleta de participantes disponibilizada com o repositório contém apenas o cabeçalho; não há, nesse material, tempos individuais que permitam auditar a estatística. Portanto, esses valores são apresentados como relato interno, sem constituir estudo formal de usabilidade com usuários externos.
+
+\textbf{Aderência aos objetivos.} A Tabela~\ref{tbl:rastreabilidade} relaciona os objetivos específicos com a funcionalidade e a situação.
+
+\begin{table}[width=\linewidth,cols=3,pos=!htbp]
+\caption{Rastreabilidade entre objetivos específicos e evidências.}
+\label{tbl:rastreabilidade}
+\small
+\begin{tabular}{@{}p{.37\linewidth}p{.34\linewidth}p{.15\linewidth}@{}}
+\toprule
+Objetivo & Funcionalidade & Situação \\
+\midrule
+(a) Mapear dimensões de prontidão & \textit{Check-in} e atividades de letramento & Atendido \\
+(b) Coletar \textit{feedbacks} continuamente & \textit{Check-in} semanal, um por pessoa por ciclo & Atendido \\
+(c) Indicadores comparáveis entre períodos & Cálculo por time no fechamento do ciclo & Parcial \\
+(d) Recomendar intervenções & Alertas A e B geram recomendações; a gestão decide & Atendido \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+O objetivo (c) foi classificado como parcialmente atendido em relação à expectativa inicial de atualização em tempo real: os indicadores são comparáveis entre períodos, mas só são calculados e gravados no fechamento de cada ciclo semanal. Os demais objetivos foram verificados funcionalmente na avaliação interna, não por demonstração de impacto organizacional.
+
+
+\section{Discussão}\label{sec:discussao}
+
+Os resultados sustentam que o artefato implementa o que foi especificado: as regras de alerta, o fechamento do ciclo e as recomendações se comportam como previsto, e as restrições de privacidade previstas foram verificadas nos casos de teste; não se trata de garantia absoluta de anonimato. Isso é uma verificação do artefato contra sua especificação, e não uma prova de que ele resolve o problema em organizações reais.
+
+O caso do Atendimento ilustra a lacuna apontada na literatura. Olhando apenas o eixo técnico, o time parece melhorar a cada ciclo; só a leitura conjunta de desempenho e percepção revela a queda de confiança e de engajamento. Isso é coerente com \citet{testa2026}, para quem saber usar a ferramenta não basta sem confiança, e com \citet{ferrara2026}, para quem o receio de substituição reduz o engajamento. Também responde à crítica a instrumentos aplicados uma única vez \citep{urbani2024}, já que o artefato repete a medição a cada ciclo. Ressalte-se que essa leitura se apoia em dados simulados construídos para representar esses achados, e não em dados observados.
+
+A decisão de manter a gestão apenas com dados agregados e amostra mínima reflete o tema do próprio artefato: pede-se que as pessoas respondam com honestidade, e isso exige garantia de que as respostas não serão usadas contra elas. Em contrapartida, o mínimo de cinco respostas, sozinho, não garante anonimato em todas as situações, como na combinação de filtros. A hierarquia acrescenta segregação por departamento e testes de autorização, mas não substitui auditorias formais de privacidade e segurança.
+
+Do ponto de vista prático, o artefato permite à gestão identificar dificuldades agregadas por equipe e registrar decisões de intervenção, mas não executa as intervenções nem mede o trabalho real das pessoas. O CRUD amplia a manutenção de contas e a hierarquia torna explícito o escopo de cada liderança, sem constituir avaliação com usuários externos.
+
+\subsection{Limitações}
+
+\begin{itemize}
+\item Sem usuários externos: usabilidade e aceitação por pessoas reais não foram avaliadas.
+\item O relato de cronometração interna não dispõe de registros individuais preenchidos no repositório consultado.
+\item Dados simulados e programados: a melhora dos ciclos finais independe da intervenção.
+\item Desempenho medido só na rota de login, em ambiente local, sem usuários simultâneos.
+\item Indicadores gravados no fechamento do ciclo semanal, e não continuamente.
+\item Cada construto do \textit{check-in} tem um único item, sem validação empírica do instrumento; a adaptabilidade, prevista como dimensão no projeto, não foi operacionalizada como indicador próprio.
+\item O nível de dificuldade das atividades não é adaptado à proficiência individual; a troca de escopo altera o conteúdo formativo, mas preserva a dificuldade das questões. O banco de questões requer revisão, pois em diversas perguntas a alternativa correta é a mais longa.
+\item A produtividade é medida só dentro da plataforma, como tempo entre abrir e finalizar a atividade.
+\item Um painel de demonstração (\texttt{/demo}) permanece acessível a diferentes papéis autenticados no perfil demo; não deve ser disponibilizado em produção.
+\item O autocadastro público não inclui verificação de e-mail, convite ou aprovação de RH e não é indicado para produção sem controles adicionais.
+\item A exclusão da conta é lógica: o acesso cessa e vínculos históricos persistem, não equivalendo a uma política completa de retenção e descarte de dados.
+\end{itemize}
+
+\section{Considerações finais}\label{sec:conclusao}
+
+Este trabalho abordou a avaliação estática da prontidão para IA propondo o \textit{Prontidão IA}, um artefato de monitoramento contínuo que combina desempenho e percepção, gera alertas e recomenda intervenções à gestão com garantias de privacidade. O artefato foi projetado, implementado e demonstrado em cenário simulado, com evolução para CRUD de colaboradores e hierarquia de departamentos. A versão atual acumulou 120 testes automatizados aprovados, sem substituição de avaliação de campo. Três dos quatro objetivos específicos tiveram evidências funcionais satisfatórias; o objetivo associado à atualização temporal dos indicadores foi atendido parcialmente em relação ao plano original, que previa tempo real.
+
+As principais limitações são a ausência de usuários reais e o uso de dados simulados; por isso, o trabalho não permite afirmar que o artefato reduz a resistência à IA. Como trabalhos futuros, propõem-se um teste de usabilidade e um piloto longitudinal com equipe real; validação empírica do instrumento de \textit{check-in}; indicadores atualizados em intervalos menores; controle de acesso adicional ao painel de demonstração; testes de segurança e privacidade em cenários mais amplos; medição de desempenho de rotas autenticadas e sob concorrência; revisão do banco de questões; e exame do risco de inferência individual por filtros agregados.
+
+\section*{Declaração de uso de IA}
+
+Na elaboração dos testes automatizados, a equipe utilizou as ferramentas de IA generativa Claude e Gemini como apoio à escrita e à depuração do código dos testes. O código gerado foi revisado, executado e ajustado pelos autores, que se responsabilizam pelo conteúdo científico, pela implementação e pelas conclusões.
+
+
+% Para imprimir a contribuição dos autores (CRediT), preencha \credit{} em cada \author e descomente:
+%\printcredits
+
+%% Loading bibliography style file
+%\bibliographystyle{model1-num-names}
+\bibliographystyle{cas-model2-names}
+
+% Loading bibliography database
+\bibliography{cas-refs}
+
+\end{document}
