@@ -12,7 +12,16 @@ Este repositório reúne a parte de **pesquisa e comunicação** do projeto Pron
 
 O Prontidão IA é um sistema web que acompanha, em ciclos semanais, a prontidão de equipes para usar IA generativa. Ele combina check-ins de confiança e receio de substituição com atividades de letramento em IA, calcula quatro indicadores por time (técnico, confiança, resistência e engajamento) e gera alertas e recomendações à gestão. A gestão só vê dados agregados de times com pelo menos 5 respostas.
 
-Metodologia: Design Science Research (DSRM, Peffers et al., 2007). Avaliação interna com 120 testes automatizados e um cenário com dados simulados.
+## Metodologia: Design Science Research
+
+O projeto seguiu a **Design Science Research (DSR)**, a metodologia central da disciplina. Na DSR, a pesquisa parte de um problema real e responde a ele criando um **artefato** (aqui, o sistema Prontidão IA), que depois é demonstrado e avaliado com rigor. Usamos as etapas da DSRM (Peffers et al., 2007):
+
+1. **Identificação do problema:** levantamento bibliográfico sobre pessoas, cultura e prontidão para IA, que mostrou que a prontidão costuma ser medida uma única vez.
+2. **Objetivos da solução:** acompanhar a prontidão das equipes em ciclos semanais, combinando o que as pessoas sabem fazer com o que sentem, sem expor ninguém individualmente.
+3. **Projeto e desenvolvimento:** requisitos, BPMN, casos de uso e implementação do sistema web.
+4. **Demonstração:** cenário simulado de uma seguradora fictícia, com três times acompanhados por seis ciclos (caso de uso UC01).
+5. **Avaliação:** 120 testes automatizados, medição de desempenho do login e uso interno pelo grupo.
+6. **Comunicação:** artigo científico, apresentação final e vídeo da Galeria de Projetos.
 
 ## O que tem aqui
 
